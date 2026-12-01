@@ -69,7 +69,7 @@ const Avatar = ({ instructor, size }: { instructor: Instructor; size: 'sm' | 'lg
 );
 
 const RegisterButton = ({ small }: { small?: boolean }) => (
-  <a className={`trn-cta${small ? ' trn-cta-sm' : ''}`} href='https://reg.kernelcon.org/' target='_blank' rel='noopener noreferrer'>
+  <a className={`trn-cta${small ? ' trn-cta-sm' : ''}`} href='/register'>
     Register for training
   </a>
 );
@@ -299,7 +299,7 @@ const Training = () => {
                     className="cybr-btn btn-bottom"
                     target="_blank"
                     rel="noopener noreferrer"
-                    href="https://reg.kernelcon.org/">
+                    href="/register">
                     Register Now
                     <span aria-hidden className="cybr-btn__glitch">
                       Register Now
