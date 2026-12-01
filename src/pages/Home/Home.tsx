@@ -4279,7 +4279,7 @@ export default class Home extends Component<object, HomeState> {
                   <li>Passes are transferable (no refunds)</li>
                   <li>Training sold separately. Mar 2-3.</li>
                 </ul>
-                <a href="/register" className="cta-button">▶ Register Now</a>
+                <a href="https://reg.kernelcon.org/" target="_blank" rel="noopener noreferrer" className="cta-button">▶ Register Now</a>
               </div>
               <div className="cta-details">
                 <div className="cta-detail-title">EVENT DETAILS</div>
