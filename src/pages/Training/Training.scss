@@ -61,3 +61,73 @@
     margin: 15px 0px;
   }
 }
+.training-index {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  li {
+    padding: 4px 0;
+  }
+  .training-index-meta {
+    opacity: 0.7;
+  }
+}
+
+.trainers-section {
+  margin-top: 60px;
+  .trainer-card {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding-top: 100px; // hack for anchor scroll
+    margin-top: -70px; // hack for anchor scroll
+  }
+  .trainer-photo {
+    flex: 0 0 140px;
+    img,
+    .trainer-initials {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid skyblue;
+    }
+    .trainer-initials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+      color: skyblue;
+      background: rgba(135, 206, 235, 0.1);
+    }
+  }
+  .trainer-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .trainer-name {
+    margin: 0 0 4px;
+    font-size: 22px;
+  }
+  .trainer-workplace {
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+  .trainer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .trainer-bio {
+    margin-bottom: 10px;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .trainers-section .trainer-card {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

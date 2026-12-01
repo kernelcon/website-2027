@@ -1239,6 +1239,8 @@ $glow-yellow: 0 0 10px #ffe600, 0 0 20px #ffe600, 0 0 40px rgba(255,230,0,0.4);
 
 .workshop-item {
   display: grid;
+  text-decoration: none;
+  color: inherit;
   grid-template-columns: 40px 1fr;
   gap: 1.5rem;
   align-items: start;

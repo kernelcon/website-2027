@@ -1,16 +1,16 @@
-import { Component } from 'react';
-import { Link } from 'react-router-dom';
+import { Fragment } from 'react';
 import './Training.scss';
 
 import { trainingConfig as config } from '../../content';
+import { img } from '../../static/images';
 
 interface Instructor {
+  id: string;
   name: string;
-  title?: string;
-  twitter_handle?: string;
-  github_handle?: string;
-  linkedin_handle?: string;
   workplace?: string;
+  twitter_handle?: string;
+  linkedin_handle?: string;
+  website?: string;
   image_name?: string;
   bio?: string;
 }
@@ -32,134 +32,163 @@ interface TrainingItem {
   id: string;
   hide?: boolean;
   day?: number;
+  price: string;
   instructors: Instructor[];
   course: Course;
 }
 
-class Training extends Component {
-  static displayName = 'Training';
+const baseUrl = 'training';
+const dayOneTraining = 'Monday, March 2nd';
+const dayTwoTraining = 'Tuesday, March 3rd';
+const trainingYear = '2027';
 
-  render() {
-    // constants, can change from year to year.  Along with config update, should generate new training content.
-    const baseUrl = 'training';
-    const dayOneTraining = 'Monday, March 2nd';
-    const dayTwoTraining = 'Tuesday, March 3rd';
-    const trainingYear = '2027';
+const createMarkup = (html: string) => ({ __html: html });
 
-    // course descriptions may require their own html (i.e. when instructors put bullets or multiple paragraphs)
-    function createMarkup(ele: string) {
-      return {__html: ele};
-    }
+const courseDates = (item: TrainingItem) => {
+  if (item.course.days > 1) return `${dayOneTraining} and ${dayTwoTraining}, ${trainingYear}`;
+  return `${item.day === 2 ? dayTwoTraining : dayOneTraining}, ${trainingYear}`;
+};
 
-    const filteredTraining = (config as TrainingItem[]).filter(ele => !ele.hide);
-    const sortedAndFilteredTraining = filteredTraining.sort((a, b) => {
-      return a.course.title.localeCompare(b.course.title);
+const initials = (name: string) =>
+  name.replace(/^Dr\.\s+/, '').split(/\s+/).map((part) => part[0]).join('').slice(0, 2);
+
+const Training = () => {
+  const courses = (config as TrainingItem[]).filter((item) => !item.hide);
+
+  const trainers: { instructor: Instructor; courses: TrainingItem[] }[] = [];
+  courses.forEach((item) => {
+    item.instructors.forEach((instructor) => {
+      const existing = trainers.find((t) => t.instructor.id === instructor.id);
+      if (existing) existing.courses.push(item);
+      else trainers.push({ instructor, courses: [item] });
     });
+  });
+  trainers.sort((a, b) => a.instructor.name.replace(/^Dr\.\s+/, '').localeCompare(b.instructor.name.replace(/^Dr\.\s+/, '')));
 
-    const training = sortedAndFilteredTraining.map((ele, idx) => {
-      const instructors = ele.instructors.map((el, idx) => {
-        return (
-          <div className='training-instructor text-highlight' key={idx}>
-            <Link
-              to={{ pathname: '/bio/' }}
-              state={{
-                name: el.name,
-                bio: el.bio,
-                twitter: el.twitter_handle,
-                linkedin: el.linkedin_handle,
-                image: el.image_name
-              }}
-            >
-              {el.name}
-            </Link>
-          </div>
-        );
-      });
-
-      return (
-        <>
-          <div className='training-card'
-            key={`${ele.id}-${idx}`}
-            id={ele.id}>
-            <a href={`/${baseUrl}#${ele.id}`}>
-              <div className='training-title'>
-                <span>{ele.course.title}</span>
-                <span>$1,200</span>
-              </div>
-            </a>
-            <div className='training-notes'>
-              <div className='training-notes-left'>
-                <div className='training-instructors'>
-                  <div className='training-heading'>{ele.instructors.length > 1 ? 'Instructors' : 'Instructor'}:</div>
-                  <div className='training-instructor-names'>{instructors}</div>
-                </div>
-                <div className='training-format'>
-                  <div className='training-heading'>Format:</div>
-                  <div>{ele.course.days} {ele.course.days > 1 ? 'days training' : 'day training'}</div>
-                </div>
-                <div className='training-format'>
-                  <div className='training-heading'>{ele.course.days > 1 ? 'Dates:' : 'Date:'}</div>
-                  <div>{ele.course.days > 1 ? `${dayOneTraining} and ${dayTwoTraining}, ${trainingYear}` : ele.day && ele.day > 1 ? `${dayTwoTraining}, ${trainingYear}`: `${dayOneTraining}, ${trainingYear}`}</div>
-                </div>
-                <div className='training-format'>
-                  <div className='training-heading'>{ele.course.days > 1 ? 'Times:' : 'Time:'}</div>
-                  <div>{ele.course.days > 1 ? `${ele.course.time} each day` : ele.course.time}</div>
-                </div>
-              </div>
-              <div className='training-notes-right'>
-                <a
-                  className="cybr-btn btn-bottom"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="/register">
-                  Register Now
-                  <span aria-hidden className="cybr-btn__glitch">
-                    Register Now
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <div className='training-equipment'>
-              <div className='training-heading'>Description:</div>
-              <div className='training-text' dangerouslySetInnerHTML={createMarkup(ele.course.description.short_form)} />
-            </div>
-
-            {ele.course.prerequisites && <div className='training-prereqs'>
-              <div className='training-heading'>Prerequisites:</div>
-              <div className='training-text' dangerouslySetInnerHTML={createMarkup(ele.course.prerequisites)} />
-            </div>}
-            {ele.course.equipment && <div className='training-equipment'>
-              <div className='training-heading'>Required Equipment:</div>
-              <div className='training-text' dangerouslySetInnerHTML={createMarkup(ele.course.equipment)} />
-            </div>}
-            {ele.course.whoshouldattend && <div className='training-equipment'>
-              <div className='training-heading'>Who Should Attend:</div>
-              <div className='training-text' dangerouslySetInnerHTML={createMarkup(ele.course.whoshouldattend)} />
-            </div>}
-          </div>
-        </>
-      );
-    });
-
-    return (
-      <div className="container">
-        <div className='training'>
-          <div className='venue-section'>
-            <h3>Training</h3>
-            {/* <p>Once again Kernelcon will be offering several amazing options for training taking place in the days before the con.  Check back soon for more details or if you're interested in leading a training class, checkout our <a rel="noopener noreferrer" className="text-highlight" href="/open-calls">Open Calls page</a> for more details.</p> */}
-            <div className='training-coming-soon'>
-              <br />
-              <p><strong>Coming Soon!</strong></p>
-              <p>Kernelcon 2027 training courses will be announced soon. Training takes place {dayOneTraining} and {dayTwoTraining}, {trainingYear}, the two days before the conference. Check back for course details and registration.</p>
-            </div>
-            {/* Hidden until 2027 training is announced
-            <div>
+  return (
+    <div className="container">
+      <div className='training'>
+        <div className='venue-section'>
+          <h3>Training</h3>
+          <div>
             <br /><p>Kernelcon Training offers courses from experienced trainers on relevant topics in information security. These are hands-on, in-person courses that will help expand attendees' skill sets and knowledge. Kernelcon's goal is to provide top-notch training at an affordable price. Each training ticket includes a badge to the Kernelcon conference and snacks and lunch during training. Whether new to the field or an old blackhat, offense or defense, technical or general, or anything and everything inbetween, we hope you find something you like.</p>
+            <p>Training takes place {dayOneTraining} and {dayTwoTraining}, {trainingYear}, at the Hilton Omaha, right before the conference.</p>
           </div>
-          {training}
-            */}
-          </div>
+
+          <ul className='training-index'>
+            {courses.map((item) => (
+              <li key={item.id}>
+                <a href={`/${baseUrl}#${item.id}`}>{item.course.title}</a>
+                <span className='training-index-meta'> · {item.course.days > 1 ? 'Mar 2–3' : item.day === 2 ? 'Mar 3' : 'Mar 2'} · {item.price}</span>
+              </li>
+            ))}
+          </ul>
+
+          {courses.map((item) => (
+            <div className='training-card' key={item.id} id={item.id}>
+              <a href={`/${baseUrl}#${item.id}`}>
+                <div className='training-title'>
+                  <span>{item.course.title}</span>
+                  <span>{item.price}</span>
+                </div>
+              </a>
+              <div className='training-notes'>
+                <div className='training-notes-left'>
+                  <div className='training-format'>
+                    <div className='training-heading'>{item.instructors.length > 1 ? 'Instructors:' : 'Instructor:'}</div>
+                    <div className='training-instructor-names'>
+                      {item.instructors.map((instructor, idx) => (
+                        <Fragment key={instructor.id}>
+                          {idx > 0 && ', '}
+                          <a className='text-highlight' href={`/${baseUrl}#trainer-${instructor.id}`}>{instructor.name}</a>
+                        </Fragment>
+                      ))}
+                    </div>
+                  </div>
+                  <div className='training-format'>
+                    <div className='training-heading'>Format:</div>
+                    <div>{item.course.days} {item.course.days > 1 ? 'days training' : 'day training'}</div>
+                  </div>
+                  <div className='training-format'>
+                    <div className='training-heading'>{item.course.days > 1 ? 'Dates:' : 'Date:'}</div>
+                    <div>{courseDates(item)}</div>
+                  </div>
+                  <div className='training-format'>
+                    <div className='training-heading'>{item.course.days > 1 ? 'Times:' : 'Time:'}</div>
+                    <div>{item.course.days > 1 ? `${item.course.time} each day` : item.course.time}</div>
+                  </div>
+                </div>
+                <div className='training-notes-right'>
+                  <a className="cybr-btn btn-bottom" href="/register">
+                    Register Now
+                    <span aria-hidden className="cybr-btn__glitch">
+                      Register Now
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <div className='training-equipment'>
+                <div className='training-heading'>Description:</div>
+                <div className='training-text' dangerouslySetInnerHTML={createMarkup(item.course.description.short_form)} />
+                {item.course.description.long_form && (
+                  <div className='training-text' dangerouslySetInnerHTML={createMarkup(item.course.description.long_form)} />
+                )}
+              </div>
+
+              {item.course.prerequisites && <div className='training-prereqs'>
+                <div className='training-heading'>Prerequisites:</div>
+                <div className='training-text' dangerouslySetInnerHTML={createMarkup(item.course.prerequisites)} />
+              </div>}
+              {item.course.equipment && <div className='training-equipment'>
+                <div className='training-heading'>Required Equipment:</div>
+                <div className='training-text' dangerouslySetInnerHTML={createMarkup(item.course.equipment)} />
+              </div>}
+              {item.course.whoshouldattend && <div className='training-equipment'>
+                <div className='training-heading'>Who Should Attend:</div>
+                <div className='training-text' dangerouslySetInnerHTML={createMarkup(item.course.whoshouldattend)} />
+              </div>}
+            </div>
+          ))}
+        </div>
+
+        <div className='venue-section trainers-section'>
+          <h3>Trainers</h3>
+          {trainers.map(({ instructor, courses: taught }) => (
+            <div className='trainer-card' key={instructor.id} id={`trainer-${instructor.id}`}>
+              <div className='trainer-photo'>
+                {instructor.image_name
+                  ? <img src={img(instructor.image_name)} alt={instructor.name} loading='lazy' />
+                  : <div className='trainer-initials' aria-hidden>{initials(instructor.name)}</div>}
+              </div>
+              <div className='trainer-info'>
+                <h4 className='trainer-name'>{instructor.name}</h4>
+                {instructor.workplace && <div className='trainer-workplace'>{instructor.workplace}</div>}
+                <div className='trainer-links'>
+                  {instructor.twitter_handle && (
+                    <a href={`https://x.com/${instructor.twitter_handle.replace(/^@/, '')}`} target='_blank' rel='noopener noreferrer'>{instructor.twitter_handle}</a>
+                  )}
+                  {instructor.linkedin_handle && (
+                    <a href={`https://www.linkedin.com/in/${instructor.linkedin_handle}`} target='_blank' rel='noopener noreferrer'>LinkedIn</a>
+                  )}
+                  {instructor.website && (
+                    <a href={instructor.website} target='_blank' rel='noopener noreferrer'>{instructor.website.replace(/^https?:\/\//, '')}</a>
+                  )}
+                </div>
+                {instructor.bio && <div className='training-text trainer-bio' dangerouslySetInnerHTML={createMarkup(instructor.bio)} />}
+                <div className='trainer-courses'>
+                  <span className='training-heading'>Teaching: </span>
+                  {taught.map((item, idx) => (
+                    <Fragment key={item.id}>
+                      {idx > 0 && ', '}
+                      <a className='text-highlight' href={`/${baseUrl}#${item.id}`}>{item.course.title}</a>
+                    </Fragment>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
 
           {/* Hidden until 2027 workshops are announced
           <div className='venue-section' style={{ marginTop: '60px' }}>
@@ -218,10 +247,9 @@ class Training extends Component {
             </div>
           </div>
           */}
-        </div>
       </div>
-    );
-  }
-}
+    </div>
+  );
+};
 
 export default Training;
