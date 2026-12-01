@@ -92,11 +92,11 @@ function getKeyDateStatuses(today = new Date()) {
 // ];
 
 const TRAININGS = [
-  { num: "01", title: "Active Directory Security Hardening",   instructor: "Jordan Drysdale & Kent Ickler" },
-  { num: "02", title: "AI for Cyber Security Professionals",   instructor: "Joff Thyer & Derek Banks" },
-  { num: "03", title: "Harnessing LLMs for Application Security", instructor: "Seth Law & Ken Johnson" },
-  { num: "04", title: "Assembly & Reverse Engineering",        instructor: "Dr. Matt Miller" },
-  { num: "05", title: "Offensive Tooling for Operators",       instructor: "Chris Traynor" },
+  { num: "01", id: "modern-ai-fundamentals", title: "Modern AI Fundamentals for Cyber Security Professionals", instructor: "Joff Thyer · Mar 2–3" },
+  { num: "02", id: "threat-modeling",        title: "The Art of Practical Threat Modeling",                    instructor: "Ralph Andalis · Mar 2–3" },
+  { num: "03", id: "assemblyre",             title: "Intro to Assembly, Reverse Engineering & Binary Exploitation", instructor: "Dr. Matt Miller · Mar 2–3" },
+  { num: "04", id: "offensive-networks",     title: "Offensive Networks",                                      instructor: "Chris Traynor · Mar 2" },
+  { num: "05", id: "offensive-ai",           title: "Offensive AI",                                            instructor: "Chris Traynor · Mar 3" },
 ];
 
 const STAGES = [
@@ -4163,7 +4163,7 @@ export default class Home extends Component<object, HomeState> {
 
           <div className="rhythm-stripe" />
 
-          {/* ── SOUNDCHECK / TRAINING ── (hidden until training is announced)
+          {/* ── SOUNDCHECK / TRAINING ── */}
           <div className="rhythm-section soundcheck-section">
             <div className="rhythm-inner soundcheck-inner">
               <div className="soundcheck-header">
@@ -4171,7 +4171,7 @@ export default class Home extends Component<object, HomeState> {
                 <h2 className="rhythm-title">SOUND<br /><span className="accent-yellow">CHECK</span></h2>
                 <p className="soundcheck-desc">
                   Before the main show, sharpen your skills in our intensive master classes.
-                  Two full days of hands-on workshops with elite instructors.
+                  One- and two-day hands-on courses with elite instructors.
                   These fill up fast. Book early.
                 </p>
                 <div className="soundcheck-meta">
@@ -4183,20 +4183,19 @@ export default class Home extends Component<object, HomeState> {
               </div>
               <div className="workshop-list">
                 {TRAININGS.map((t) => (
-                  <div key={t.num} className="workshop-item">
+                  <a key={t.num} href={`/training#${t.id}`} className="workshop-item">
                     <div className="workshop-num">{t.num}</div>
                     <div>
                       <div className="workshop-title">{t.title}</div>
                       <div className="workshop-instructor">{t.instructor}</div>
                     </div>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
           </div>
 
           <div className="rhythm-stripe" />
-          */}
 
           {/* ── THE CHANNELS ── */}
           <div className="rhythm-section stages-section">
