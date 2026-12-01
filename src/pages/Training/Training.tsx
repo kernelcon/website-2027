@@ -136,7 +136,7 @@ const Training = () => {
             </p>
             <ul className='trn-included'>
               <li><strong>Full conference badge</strong> for Mar 4–5 with every training pass</li>
-              <li><strong>Lunch and snacks</strong> on every training day</li>
+              <li><strong>Breakfast, Lunch, and Snacks</strong> on every training day</li>
               <li><strong>Kernel of Completion</strong> signed by your trainer</li>
             </ul>
             <RegisterButton />
