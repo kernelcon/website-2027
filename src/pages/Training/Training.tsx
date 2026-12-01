@@ -132,10 +132,12 @@ const Training = () => {
           <div className='trn-intro'>
             <p className='trn-lede'>
               Spend a day or two learning from practitioners who do this for a living. In-person, hands-on classes,
-              priced so you don't need a corporate training budget to get in.
+              priced so you don't need a corporate training budget to get in. And every training ticket{' '}
+              <strong>includes a full Kernelcon conference badge</strong> for Mar 4–5. No separate badge to buy.
             </p>
             <ul className='trn-included'>
               <li><strong>Full conference badge</strong> for Mar 4–5 with every training pass</li>
+              <li><strong>World-class instructors</strong> who teach at the biggest security conferences on the planet</li>
               <li><strong>Breakfast, Lunch, and Snacks</strong> on every training day</li>
               <li><strong>Kernel of Completion</strong> signed by your trainer</li>
             </ul>

@@ -58,10 +58,19 @@ $clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc
   color: rgba(255, 255, 255, 0.85);
   max-width: 60ch;
   margin: 0;
+
+  strong {
+    color: #fff;
+    font-weight: 700;
+  }
 }
 
 .trn-included {
   grid-area: included;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
   list-style: none;
   margin: 0;
   padding: 1.2rem 1.4rem;
