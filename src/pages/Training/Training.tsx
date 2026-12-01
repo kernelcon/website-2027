@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect } from 'react';
 import './Training.scss';
 
 import { trainingConfig as config } from '../../content';
@@ -97,6 +97,12 @@ const LineupBlock = ({ item }: { item: TrainingItem }) => (
 );
 
 const Training = () => {
+  useEffect(() => {
+    if (!window.location.hash) return;
+    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    target?.scrollIntoView();
+  }, []);
+
   const courses = (config as TrainingItem[]).filter((item) => !item.hide);
   const twoDay = courses.filter(isTwoDay);
   const dayOneOnly = courses.filter((c) => !isTwoDay(c) && c.day !== 2);
@@ -165,7 +171,10 @@ const Training = () => {
                     <div className='trn-course-when'>{isTwoDay(item) ? '2-day course' : '1-day course'} · {longDates(item)} · {item.course.time.replace(', with one hour lunch break', '')}</div>
                     <h3 className='trn-course-title'>{item.course.title}</h3>
                   </div>
-                  <div className='trn-course-price'>{item.price}</div>
+                  <div className='trn-course-buy'>
+                    <div className='trn-course-price'>{item.price}</div>
+                    <RegisterButton small />
+                  </div>
                 </header>
 
                 <p className='trn-course-hook'>{item.hook}</p>
@@ -198,16 +207,15 @@ const Training = () => {
                       <dt>Prerequisites</dt>
                       <dd className='trn-text' dangerouslySetInnerHTML={createMarkup(item.course.prerequisites)} />
                     </>}
-                    {item.course.equipment && <>
-                      <dt>What to bring</dt>
-                      <dd className='trn-text' dangerouslySetInnerHTML={createMarkup(item.course.equipment)} />
-                    </>}
                   </dl>
                 </div>
 
-                <footer className='trn-course-foot'>
-                  <RegisterButton small />
-                </footer>
+                {item.course.equipment && (
+                  <div className='trn-course-bring'>
+                    <div className='trn-course-bring-title'>What to bring</div>
+                    <div className='trn-text' dangerouslySetInnerHTML={createMarkup(item.course.equipment)} />
+                  </div>
+                )}
               </article>
             ))}
           </section>

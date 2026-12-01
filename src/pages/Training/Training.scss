@@ -276,7 +276,7 @@ $clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc
   border: 1px solid $line;
   padding: 1.8rem 2rem 1.6rem;
   margin-bottom: 1.6rem;
-  scroll-margin-top: 90px;
+  scroll-margin-top: 150px;
 
   &.trn-course-two { border-top: 3px solid $green; }
   &.trn-course-one { border-top: 3px solid $yellow; }
@@ -394,12 +394,37 @@ $clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc
   em { color: #fff; }
 }
 
-.trn-course-foot {
+.trn-course-buy {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem 1.4rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+  flex: none;
+}
+
+.trn-course-bring {
   margin-top: 0.4rem;
+  padding: 1rem 1.3rem 0.4rem;
+  background: rgba(123, 47, 255, 0.07);
+  border-left: 3px solid $purple;
+
+  .trn-course-bring-title {
+    font-family: $bebas;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    color: $purple;
+    filter: brightness(1.5);
+    margin-bottom: 0.3rem;
+  }
+
+  .trn-text ul {
+    columns: 2;
+    column-gap: 2.4rem;
+
+    li { break-inside: avoid; }
+  }
+
+  .trn-text { padding-bottom: 0.6rem; }
 }
 
 
@@ -419,7 +444,7 @@ $clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc
   background: $card;
   border: 1px solid $line;
   padding: 1.6rem;
-  scroll-margin-top: 90px;
+  scroll-margin-top: 150px;
 }
 
 .trn-trainer-head {
@@ -509,6 +534,10 @@ $clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc
     gap: 0.6rem;
   }
 
+  .trn-course-bring .trn-text ul {
+    columns: 1;
+  }
+
   .trn-trainer-grid {
     grid-template-columns: 1fr;
   }
@@ -540,6 +569,12 @@ $clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc
     gap: 0.6rem;
   }
 
+  .trn-course-buy {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
   .trn-trainer-head {
     align-items: flex-start;
   }
@@ -556,5 +591,13 @@ $clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc
   .trn-cta {
     transition: none;
     &:hover { transform: none; }
+  }
+}
+
+// Fixed header is 130px on desktop, ~110px on smaller screens
+@media (max-width: 992px) {
+  .trn-course,
+  .trn-trainer {
+    scroll-margin-top: 130px;
   }
 }
