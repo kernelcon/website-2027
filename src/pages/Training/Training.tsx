@@ -142,8 +142,7 @@ const Training = () => {
             <RegisterButton />
           </div>
 
-          <section className='trn-lineup' aria-labelledby='trn-lineup-heading'>
-            <h2 id='trn-lineup-heading' className='trn-section-title'>The lineup</h2>
+          <section className='trn-lineup' aria-label='Training schedule'>
             <div className='trn-board'>
               <div className='trn-board-day trn-board-day1'>
                 <span>Monday</span> Mar 2
