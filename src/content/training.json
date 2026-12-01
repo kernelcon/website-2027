@@ -17,7 +17,7 @@
     "course": {
       "title": "Modern AI Fundamentals for Cyber Security Professionals",
       "days": 2,
-      "time": "9:00 AM - 4:30 PM, with one hour lunch break",
+      "time": "9:00 AM - 5:00 PM, with one hour lunch break",
       "description": {
         "short_form": "<p>AI agents now read your email, run your shell commands and hold your credentials, and attackers have noticed. In this two-day, lab-heavy course you'll build a neural network from scratch and fool it, tear apart how an LLM turns text into actions, jailbreak chatbots, poison a RAG knowledge base and an agent's tools, then harden a working AI agent and defend it in a capture-the-flag finale. No ML background required. You'll leave understanding the machine well enough to attack it, defend it and threat-model it, with working lab code to take home.</p>",
         "long_form": "<p>Large language models and agentic AI tools are already inside the enterprise. They write code, triage alerts, browse the web, and run shell commands with their users' privileges. Most security professionals are asked to assess or defend them without a working model of how they function. This two-day course closes that gap. Day 1 starts with how a neural network learns, builds up to how a modern LLM turns text into tokens, attention and sampled output, and then attacks LLM applications directly: prompt injection, jailbreaking, insecure output handling and RAG poisoning. Day 2 opens the \"agent harness\" that wraps a model with tools, memory, permissions and a control loop, then attacks and hardens it, including the MCP, plugin and instruction-file supply chain.</p>"
@@ -43,7 +43,7 @@
     "course": {
       "title": "The Art of Practical Threat Modeling",
       "days": 2,
-      "time": "9:00 AM - 4:30 PM, with one hour lunch break",
+      "time": "9:00 AM - 5:00 PM, with one hour lunch break",
       "description": {
         "short_form": "<p>This is a two-day practical and hands-on advanced Threat Modelling training. It is geared towards intermediate audiences with software engineering and security engineer/pentester backgrounds, or who want to get into it. It won't only teach you hard technical skills, but also the soft skills required for this type of work. Students will be able to start threat modelling on their own after this class.</p>",
         "long_form": "<p>They say Threat Modelling is an art form just as technical as it is. It was also thought to be hard to use or teach. This course shows you how to do it, step by step. Day 1 covers the most common STRIDE and DREAD methodologies; Day 2 moves on to PASTA and the NIST threat modelling methodology. Participants create their own threat models during the training. The class is technology-agnostic: the goal is to identify threats, work with your engineers, agree on fixes, perform mitigation, and improve your layered defense-in-depth.</p>"
@@ -70,7 +70,7 @@
     "course": {
       "title": "Introduction to Assembly, Reverse Engineering and Binary Exploitation",
       "days": 2,
-      "time": "9:00 AM - 4:30 PM, with one hour lunch break",
+      "time": "9:00 AM - 5:00 PM, with one hour lunch break",
       "description": {
         "short_form": "<p>This 2-day course provides hands-on training in assembly programming and reverse engineering fundamentals for intermediate programmers. Day 1 covers essential assembly concepts including data movement, arithmetic operations, control flow, function calls, and system interactions, culminating in practical exercises like building a simple calculator and file I/O programs. On Day 2, participants choose a guided introductory reverse engineering path or an advanced analysis path based on their experience, each ending with a practical analysis challenge.</p>",
         "long_form": "<p>The course combines dynamic analysis methods including debugging, breakpoint usage, memory examination, and API monitoring. Participants engage in hands-on projects such as password cracking exercises, serial validation bypasses, and simulated malware analysis while learning to identify security vulnerabilities like buffer overflows. All training occurs in a controlled virtual environment with pre-configured professional tools, plus the course's interactive assembly and debugging environment at assembly.milhousink.com.</p>"
