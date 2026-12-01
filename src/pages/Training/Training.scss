@@ -325,10 +325,18 @@ $clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc
 .trn-course-trainers {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.2rem;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 1.2rem;
   padding-bottom: 1.3rem;
   margin-bottom: 1.3rem;
   border-bottom: 1px solid $line;
+}
+
+.trn-course-trainer-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
 }
 
 .trn-course-trainer {
@@ -394,13 +402,6 @@ $clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc
   em { color: #fff; }
 }
 
-.trn-course-buy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.7rem;
-  flex: none;
-}
 
 .trn-course-bring {
   margin-top: 0.4rem;
@@ -569,11 +570,7 @@ $clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc
     gap: 0.6rem;
   }
 
-  .trn-course-buy {
-    flex-direction: row;
-    align-items: center;
-    gap: 1.2rem;
-  }
+
 
   .trn-trainer-head {
     align-items: flex-start;

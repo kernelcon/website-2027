@@ -171,15 +171,13 @@ const Training = () => {
                     <div className='trn-course-when'>{isTwoDay(item) ? '2-day course' : '1-day course'} · {longDates(item)} · {item.course.time.replace(', with one hour lunch break', '')}</div>
                     <h3 className='trn-course-title'>{item.course.title}</h3>
                   </div>
-                  <div className='trn-course-buy'>
-                    <div className='trn-course-price'>{item.price}</div>
-                    <RegisterButton small />
-                  </div>
+                  <div className='trn-course-price'>{item.price}</div>
                 </header>
 
                 <p className='trn-course-hook'>{item.hook}</p>
 
                 <div className='trn-course-trainers'>
+                  <div className='trn-course-trainer-list'>
                   {item.instructors.map((instructor) => (
                     <a key={instructor.id} className='trn-course-trainer' href={`/${baseUrl}#trainer-${instructor.id}`}>
                       <Avatar instructor={instructor} size='sm' />
@@ -189,6 +187,8 @@ const Training = () => {
                       </span>
                     </a>
                   ))}
+                  </div>
+                  <RegisterButton small />
                 </div>
 
                 <div className='trn-course-body'>
