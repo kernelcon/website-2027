@@ -21,6 +21,7 @@ export default class SecondaryNav extends Component {
 						menu={
 							<div className="nav-links">
 								<Link to="/agenda">Agenda</Link>
+								<Link to="/training">Training</Link>
 								{/* <Link to="/robo-race">Robo Race</Link> */}
 								<Link to="/venue">Venue</Link>
 								<Link to="/dates">Dates</Link>
