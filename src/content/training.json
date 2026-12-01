@@ -3,6 +3,7 @@
     "id": "modern-ai-fundamentals",
     "hide": false,
     "price": "$1,200",
+    "hook": "Build a neural network and fool it, then jailbreak, poison and harden real AI agents.",
     "instructors": [
       {
         "id": "joff-thyer",
@@ -31,6 +32,7 @@
     "id": "threat-modeling",
     "hide": false,
     "price": "$1,200",
+    "hook": "Learn STRIDE, DREAD, PASTA and NIST by building threat models for real systems.",
     "instructors": [
       {
         "id": "ralph-andalis",
@@ -57,6 +59,7 @@
     "id": "assemblyre",
     "hide": false,
     "price": "$1,200",
+    "hook": "Write x86/x64 assembly, then reverse-engineer binaries and find the bugs hiding in them.",
     "instructors": [
       {
         "id": "matt-miller",
@@ -85,6 +88,7 @@
     "hide": false,
     "day": 1,
     "price": "$600",
+    "hook": "Relay, crack, abuse AD CS and escalate your way through a live Active Directory lab.",
     "instructors": [
       {
         "id": "chris-traynor",
@@ -115,6 +119,7 @@
     "hide": false,
     "day": 2,
     "price": "$600",
+    "hook": "Wire LLMs, tool calling and MCP into your offensive workflow, with you still in control.",
     "instructors": [
       {
         "id": "chris-traynor",

@@ -1,133 +1,560 @@
-.training {
-  .training-card {
-    padding-top: 100px; // hack for anchor scroll
-    margin-top: -80px; // hack for anchor scroll
-    .training-title {
-      background-color: skyblue;
-      color: #25282a;
-      font-size: 20px;
-      padding: 5px 10px;
-      text-transform: uppercase;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      span {
-        width: inherit !important;
-      }
-    }
-    .training-notes {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      .training-notes-left {
-        .training-presenter,
-        .training-format {
-          display: flex;
-          .training-heading {
-            min-width: 120px;
-          }
-        }
-      }
-      .training-notes-right {
-        margin-top: 30px;
-      }
-    }
-    .training-desc,
-    .training-prereqs,
-    .training-equipment {
-      ul {
-        list-style-position: outside;
-        padding-left: 20px;
-      }
-      margin-bottom: 10px;
-    }
-    .training-desc {
-      margin: 10px 0px;
-    }
-    .training-heading {
-      font-weight: 700;
-    }
+// ── Training page — Algo(Rhythm) 2027 design system ───────────────────────
+
+$green:  #39ff14;
+$purple: #7b2fff;
+$pink:   #ff006e;
+$yellow: #ffe600;
+$bg:     #0d0520;
+$card:   rgba(13, 5, 32, 0.72);
+$line:   rgba(123, 47, 255, 0.28);
+$text:   rgba(255, 255, 255, 0.78);
+$muted:  rgba(255, 255, 255, 0.5);
+
+$mono:  'Space Mono', monospace;
+$bebas: 'Bebas Neue', sans-serif;
+
+$clip: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+
+.trn-page {
+  min-height: 100vh;
+  background: $bg;
+  padding-bottom: 5rem;
+  font-family: $mono;
+  color: $text;
+
+  a:focus-visible {
+    outline: 2px solid $green;
+    outline-offset: 3px;
   }
 }
 
-.training-text {
-  p {
-    margin-bottom: 20px;
-  }
+.trn-section-title {
+  font-family: $bebas;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  letter-spacing: 0.06em;
+  color: #fff;
+  margin: 0 0 1.2rem;
+  line-height: 1;
 }
 
-@media only screen and (max-width: 992px) {
-  .training-notes-right {
-    margin: 15px 0px;
-  }
+// ── Intro ────────────────────────────────────────────────────────────────────
+
+.trn-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas:
+    "lede included"
+    "cta  included";
+  gap: 1.2rem 3rem;
+  align-items: start;
+  margin-bottom: 4rem;
+
+  .trn-cta { grid-area: cta; justify-self: start; }
 }
-.training-index {
+
+.trn-lede {
+  grid-area: lede;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 60ch;
+  margin: 0;
+}
+
+.trn-included {
+  grid-area: included;
   list-style: none;
-  padding: 0;
-  margin: 10px 0 0;
+  margin: 0;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid $line;
+  border-left: 3px solid $green;
+  background: $card;
+
   li {
-    padding: 4px 0;
-  }
-  .training-index-meta {
-    opacity: 0.7;
-  }
-}
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: $muted;
+    padding: 0.45rem 0 0.45rem 1.4rem;
+    position: relative;
 
-.trainers-section {
-  margin-top: 60px;
-  .trainer-card {
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
-    padding-top: 100px; // hack for anchor scroll
-    margin-top: -70px; // hack for anchor scroll
-  }
-  .trainer-photo {
-    flex: 0 0 140px;
-    img,
-    .trainer-initials {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid skyblue;
-    }
-    .trainer-initials {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 42px;
+    &::before {
+      content: '+';
+      position: absolute;
+      left: 0;
+      color: $green;
       font-weight: 700;
-      color: skyblue;
-      background: rgba(135, 206, 235, 0.1);
     }
-  }
-  .trainer-info {
-    flex: 1;
-    min-width: 0;
-  }
-  .trainer-name {
-    margin: 0 0 4px;
-    font-size: 22px;
-  }
-  .trainer-workplace {
-    opacity: 0.8;
-    margin-bottom: 6px;
-  }
-  .trainer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 12px;
-  }
-  .trainer-bio {
-    margin-bottom: 10px;
+
+    strong { color: #fff; font-weight: 700; }
   }
 }
 
-@media only screen and (max-width: 600px) {
-  .trainers-section .trainer-card {
+// ── Buttons ──────────────────────────────────────────────────────────────────
+
+.trn-cta {
+  display: inline-block;
+  font-family: $bebas;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  padding: 0.7rem 2.4rem;
+  background: $green;
+  color: #0a0a0f !important;
+  text-decoration: none !important;
+  clip-path: $clip;
+  transition: transform 0.15s, filter 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 14px rgba(57, 255, 20, 0.55));
+  }
+
+  &.trn-cta-sm {
+    font-size: 1.1rem;
+    padding: 0.5rem 1.6rem;
+  }
+}
+
+// ── Lineup board ─────────────────────────────────────────────────────────────
+
+.trn-lineup {
+  margin-bottom: 4.5rem;
+}
+
+.trn-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  position: relative;
+}
+
+.trn-board-day {
+  font-family: $bebas;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: $muted;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid $purple;
+
+  span {
+    color: #fff;
+    font-size: 1.7rem;
+    margin-right: 0.35rem;
+  }
+}
+
+.trn-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.2rem 1.4rem 1.1rem;
+  background: $card;
+  border: 1px solid $line;
+  text-decoration: none !important;
+  color: inherit !important;
+  position: relative;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: rgba(25, 10, 55, 0.85);
+  }
+
+  &.trn-block-two {
+    grid-column: 1 / -1;
+    border-left: 4px solid $green;
+
+    &:hover { border-color: $green; }
+    .trn-block-when { color: $green; }
+  }
+
+  &.trn-block-one {
+    border-left: 4px solid $yellow;
+
+    &:hover { border-color: $yellow; }
+    .trn-block-when { color: $yellow; }
+  }
+
+  &.trn-block-day1 { grid-column: 1; }
+  &.trn-block-day2 { grid-column: 2; }
+}
+
+.trn-block-when {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.trn-block-title {
+  font-family: $bebas;
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #fff;
+}
+
+.trn-block-hook {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 70ch;
+}
+
+.trn-block-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.trn-block-trainer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  color: #fff;
+}
+
+.trn-block-price {
+  font-family: $bebas;
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  color: $green;
+}
+
+.trn-block-one .trn-block-price { color: $yellow; }
+
+.trn-board-note {
+  margin: 1rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: $muted;
+}
+
+// ── Avatars ──────────────────────────────────────────────────────────────────
+
+.trn-avatar {
+  display: inline-flex;
+  flex: none;
+  overflow: hidden;
+  background: rgba(123, 47, 255, 0.18);
+  clip-path: $clip;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &.trn-avatar-sm { width: 34px; height: 34px; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px)); }
+  &.trn-avatar-lg { width: 112px; height: 112px; }
+}
+
+.trn-avatar-initials {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $bebas;
+  color: $green;
+  letter-spacing: 0.06em;
+
+  .trn-avatar-sm & { font-size: 0.95rem; }
+  .trn-avatar-lg & { font-size: 2.8rem; }
+}
+
+// ── Course details ───────────────────────────────────────────────────────────
+
+.trn-courses {
+  margin-bottom: 4.5rem;
+}
+
+.trn-course {
+  background: $card;
+  border: 1px solid $line;
+  padding: 1.8rem 2rem 1.6rem;
+  margin-bottom: 1.6rem;
+  scroll-margin-top: 90px;
+
+  &.trn-course-two { border-top: 3px solid $green; }
+  &.trn-course-one { border-top: 3px solid $yellow; }
+  &.trn-course-one .trn-course-price { color: $yellow; }
+}
+
+.trn-course-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.trn-course-when {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: $muted;
+  margin-bottom: 0.4rem;
+}
+
+.trn-course-title {
+  font-family: $bebas;
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #fff;
+  margin: 0;
+}
+
+.trn-course-price {
+  font-family: $bebas;
+  font-size: 2.2rem;
+  color: $green;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.trn-course-hook {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #fff;
+  margin: 0.9rem 0 1.1rem;
+  max-width: 70ch;
+}
+
+.trn-course-trainers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  padding-bottom: 1.3rem;
+  margin-bottom: 1.3rem;
+  border-bottom: 1px solid $line;
+}
+
+.trn-course-trainer {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none !important;
+
+  &:hover .trn-course-trainer-name { color: $green; }
+}
+
+.trn-course-trainer-name {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  transition: color 0.15s;
+}
+
+.trn-course-trainer-org {
+  display: block;
+  font-size: 0.68rem;
+  color: $muted;
+}
+
+.trn-course-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2.4rem;
+}
+
+.trn-course-facts {
+  margin: 0;
+
+  dt {
+    font-family: $bebas;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    color: $purple;
+    filter: brightness(1.5);
+    margin-bottom: 0.3rem;
+  }
+
+  dd {
+    margin: 0 0 1.2rem;
+  }
+}
+
+.trn-text {
+  font-size: 0.78rem;
+  line-height: 1.75;
+  color: $text;
+
+  p { margin: 0 0 1rem; }
+
+  ul {
+    margin: 0.3rem 0 0.6rem;
+    padding-left: 1.1rem;
+    li { margin-bottom: 0.3rem; }
+    li::marker { color: $green; }
+  }
+
+  em { color: #fff; }
+}
+
+.trn-course-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.4rem;
+  margin-top: 0.4rem;
+}
+
+
+// ── Trainers ─────────────────────────────────────────────────────────────────
+
+.trn-trainers {
+  margin-bottom: 4rem;
+}
+
+.trn-trainer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.trn-trainer {
+  background: $card;
+  border: 1px solid $line;
+  padding: 1.6rem;
+  scroll-margin-top: 90px;
+}
+
+.trn-trainer-head {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.trn-trainer-name {
+  font-family: $bebas;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  margin: 0;
+  line-height: 1;
+}
+
+.trn-trainer-org {
+  font-size: 0.72rem;
+  color: $muted;
+  margin: 0.3rem 0 0.5rem;
+}
+
+.trn-trainer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+
+  a {
+    font-size: 0.72rem;
+    color: $purple !important;
+    filter: brightness(1.5);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(123, 47, 255, 0.4);
+
+    &:hover { color: $green !important; border-color: $green; }
+  }
+}
+
+.trn-trainer-teaching {
+  font-size: 0.75rem;
+  color: $muted;
+  margin-bottom: 0.9rem;
+
+  a {
+    color: $green !important;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.trn-trainer-bio {
+  font-size: 0.74rem;
+}
+
+// ── Closer ───────────────────────────────────────────────────────────────────
+
+.trn-closer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+  padding: 1.6rem 2rem;
+  border: 1px solid $line;
+  border-left: 4px solid $green;
+  background: $card;
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #fff;
+  }
+}
+
+// ── Responsive ───────────────────────────────────────────────────────────────
+
+@media (max-width: 900px) {
+  .trn-intro {
+    grid-template-columns: 1fr;
+    grid-template-areas: "lede" "included" "cta";
+  }
+
+  .trn-course-body {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .trn-trainer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .trn-board {
+    grid-template-columns: 1fr;
+  }
+
+  .trn-board-day { display: none; }
+
+  .trn-block.trn-block-two,
+  .trn-block.trn-block-day1,
+  .trn-block.trn-block-day2 {
+    grid-column: 1;
+  }
+
+  .trn-block-foot {
+    flex-wrap: wrap;
+  }
+
+  .trn-course {
+    padding: 1.4rem 1.2rem 1.2rem;
+  }
+
+  .trn-course-head {
     flex-direction: column;
-    gap: 12px;
+    gap: 0.6rem;
+  }
+
+  .trn-trainer-head {
+    align-items: flex-start;
+  }
+
+  .trn-avatar.trn-avatar-lg { width: 84px; height: 84px; }
+
+  .trn-closer {
+    padding: 1.4rem 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trn-block,
+  .trn-cta {
+    transition: none;
+    &:hover { transform: none; }
   }
 }

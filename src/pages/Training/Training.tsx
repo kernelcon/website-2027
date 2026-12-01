@@ -33,27 +33,74 @@ interface TrainingItem {
   hide?: boolean;
   day?: number;
   price: string;
+  hook: string;
   instructors: Instructor[];
   course: Course;
 }
 
 const baseUrl = 'training';
-const dayOneTraining = 'Monday, March 2nd';
-const dayTwoTraining = 'Tuesday, March 3rd';
+const dayOne = { short: 'Mon, Mar 2', long: 'Monday, March 2nd' };
+const dayTwo = { short: 'Tue, Mar 3', long: 'Tuesday, March 3rd' };
 const trainingYear = '2027';
 
 const createMarkup = (html: string) => ({ __html: html });
 
-const courseDates = (item: TrainingItem) => {
-  if (item.course.days > 1) return `${dayOneTraining} and ${dayTwoTraining}, ${trainingYear}`;
-  return `${item.day === 2 ? dayTwoTraining : dayOneTraining}, ${trainingYear}`;
-};
+const isTwoDay = (item: TrainingItem) => item.course.days > 1;
+
+const shortDates = (item: TrainingItem) =>
+  isTwoDay(item) ? 'Mar 2–3' : item.day === 2 ? dayTwo.short : dayOne.short;
+
+const longDates = (item: TrainingItem) =>
+  isTwoDay(item)
+    ? `${dayOne.long} and ${dayTwo.long}, ${trainingYear}`
+    : `${item.day === 2 ? dayTwo.long : dayOne.long}, ${trainingYear}`;
+
+const sortName = (name: string) => name.replace(/^Dr\.\s+/, '');
 
 const initials = (name: string) =>
-  name.replace(/^Dr\.\s+/, '').split(/\s+/).map((part) => part[0]).join('').slice(0, 2);
+  sortName(name).split(/\s+/).map((part) => part[0]).join('').slice(0, 2);
+
+const Avatar = ({ instructor, size }: { instructor: Instructor; size: 'sm' | 'lg' }) => (
+  <span className={`trn-avatar trn-avatar-${size}`}>
+    {instructor.image_name
+      ? <img src={img(instructor.image_name)} alt='' loading='lazy' />
+      : <span className='trn-avatar-initials' aria-hidden>{initials(instructor.name)}</span>}
+  </span>
+);
+
+const RegisterButton = ({ small }: { small?: boolean }) => (
+  <a className={`trn-cta${small ? ' trn-cta-sm' : ''}`} href='/register'>
+    Register for training
+  </a>
+);
+
+const LineupBlock = ({ item }: { item: TrainingItem }) => (
+  <a
+    href={`/${baseUrl}#${item.id}`}
+    className={`trn-block ${isTwoDay(item) ? 'trn-block-two' : `trn-block-one trn-block-day${item.day ?? 1}`}`}
+  >
+    <span className='trn-block-when'>{isTwoDay(item) ? '2 days' : '1 day'} · {shortDates(item)}</span>
+    <span className='trn-block-title'>{item.course.title}</span>
+    <span className='trn-block-hook'>{item.hook}</span>
+    <span className='trn-block-foot'>
+      <span className='trn-block-trainer'>
+        {item.instructors.map((instructor) => (
+          <Fragment key={instructor.id}>
+            <Avatar instructor={instructor} size='sm' />
+            <span>{instructor.name}</span>
+          </Fragment>
+        ))}
+      </span>
+      <span className='trn-block-price'>{item.price}</span>
+    </span>
+  </a>
+);
 
 const Training = () => {
   const courses = (config as TrainingItem[]).filter((item) => !item.hide);
+  const twoDay = courses.filter(isTwoDay);
+  const dayOneOnly = courses.filter((c) => !isTwoDay(c) && c.day !== 2);
+  const dayTwoOnly = courses.filter((c) => !isTwoDay(c) && c.day === 2);
 
   const trainers: { instructor: Instructor; courses: TrainingItem[] }[] = [];
   courses.forEach((item) => {
@@ -63,134 +110,153 @@ const Training = () => {
       else trainers.push({ instructor, courses: [item] });
     });
   });
-  trainers.sort((a, b) => a.instructor.name.replace(/^Dr\.\s+/, '').localeCompare(b.instructor.name.replace(/^Dr\.\s+/, '')));
+  trainers.sort((a, b) => sortName(a.instructor.name).localeCompare(sortName(b.instructor.name)));
 
   return (
-    <div className="container">
-      <div className='training'>
+    <div className='trn-page'>
+      <div className='container'>
         <div className='venue-section'>
-          <h3>Training</h3>
-          <div>
-            <br /><p>Kernelcon Training offers courses from experienced trainers on relevant topics in information security. These are hands-on, in-person courses that will help expand attendees' skill sets and knowledge. Kernelcon's goal is to provide top-notch training at an affordable price. Each training ticket includes a badge to the Kernelcon conference and snacks and lunch during training. Whether new to the field or an old blackhat, offense or defense, technical or general, or anything and everything inbetween, we hope you find something you like.</p>
-            <p>Training takes place {dayOneTraining} and {dayTwoTraining}, {trainingYear}, at the Hilton Omaha, right before the conference.</p>
+          <div className='page-header'>
+            <span className='page-pre-label'>Pre-conference · Hilton Omaha</span>
+            <h1>Hands-On <span>Training</span></h1>
+            <div className='page-sub'>MAR 2–3, 2027 · {courses.length} courses · Two days before the conference</div>
+            <div className='page-rule' />
           </div>
 
-          <ul className='training-index'>
-            {courses.map((item) => (
-              <li key={item.id}>
-                <a href={`/${baseUrl}#${item.id}`}>{item.course.title}</a>
-                <span className='training-index-meta'> · {item.course.days > 1 ? 'Mar 2–3' : item.day === 2 ? 'Mar 3' : 'Mar 2'} · {item.price}</span>
-              </li>
-            ))}
-          </ul>
+          <div className='trn-intro'>
+            <p className='trn-lede'>
+              Spend a day or two learning from practitioners who do this for a living. In-person, hands-on classes,
+              priced so you don't need a corporate training budget to get in.
+            </p>
+            <ul className='trn-included'>
+              <li><strong>Full conference badge</strong> for Mar 4–5 with every training pass</li>
+              <li><strong>Lunch and snacks</strong> on every training day</li>
+              <li><strong>Kernel of Completion</strong> signed by your trainer</li>
+            </ul>
+            <RegisterButton />
+          </div>
 
-          {courses.map((item) => (
-            <div className='training-card' key={item.id} id={item.id}>
-              <a href={`/${baseUrl}#${item.id}`}>
-                <div className='training-title'>
-                  <span>{item.course.title}</span>
-                  <span>{item.price}</span>
-                </div>
-              </a>
-              <div className='training-notes'>
-                <div className='training-notes-left'>
-                  <div className='training-format'>
-                    <div className='training-heading'>{item.instructors.length > 1 ? 'Instructors:' : 'Instructor:'}</div>
-                    <div className='training-instructor-names'>
-                      {item.instructors.map((instructor, idx) => (
-                        <Fragment key={instructor.id}>
-                          {idx > 0 && ', '}
-                          <a className='text-highlight' href={`/${baseUrl}#trainer-${instructor.id}`}>{instructor.name}</a>
-                        </Fragment>
-                      ))}
-                    </div>
-                  </div>
-                  <div className='training-format'>
-                    <div className='training-heading'>Format:</div>
-                    <div>{item.course.days} {item.course.days > 1 ? 'days training' : 'day training'}</div>
-                  </div>
-                  <div className='training-format'>
-                    <div className='training-heading'>{item.course.days > 1 ? 'Dates:' : 'Date:'}</div>
-                    <div>{courseDates(item)}</div>
-                  </div>
-                  <div className='training-format'>
-                    <div className='training-heading'>{item.course.days > 1 ? 'Times:' : 'Time:'}</div>
-                    <div>{item.course.days > 1 ? `${item.course.time} each day` : item.course.time}</div>
-                  </div>
-                </div>
-                <div className='training-notes-right'>
-                  <a className="cybr-btn btn-bottom" href="/register">
-                    Register Now
-                    <span aria-hidden className="cybr-btn__glitch">
-                      Register Now
-                    </span>
-                  </a>
-                </div>
+          <section className='trn-lineup' aria-labelledby='trn-lineup-heading'>
+            <h2 id='trn-lineup-heading' className='trn-section-title'>The lineup</h2>
+            <div className='trn-board'>
+              <div className='trn-board-day trn-board-day1'>
+                <span>Monday</span> Mar 2
               </div>
-
-              <div className='training-equipment'>
-                <div className='training-heading'>Description:</div>
-                <div className='training-text' dangerouslySetInnerHTML={createMarkup(item.course.description.short_form)} />
-                {item.course.description.long_form && (
-                  <div className='training-text' dangerouslySetInnerHTML={createMarkup(item.course.description.long_form)} />
-                )}
+              <div className='trn-board-day trn-board-day2'>
+                <span>Tuesday</span> Mar 3
               </div>
-
-              {item.course.prerequisites && <div className='training-prereqs'>
-                <div className='training-heading'>Prerequisites:</div>
-                <div className='training-text' dangerouslySetInnerHTML={createMarkup(item.course.prerequisites)} />
-              </div>}
-              {item.course.equipment && <div className='training-equipment'>
-                <div className='training-heading'>Required Equipment:</div>
-                <div className='training-text' dangerouslySetInnerHTML={createMarkup(item.course.equipment)} />
-              </div>}
-              {item.course.whoshouldattend && <div className='training-equipment'>
-                <div className='training-heading'>Who Should Attend:</div>
-                <div className='training-text' dangerouslySetInnerHTML={createMarkup(item.course.whoshouldattend)} />
-              </div>}
+              {twoDay.map((item) => <LineupBlock key={item.id} item={item} />)}
+              {dayOneOnly.map((item) => <LineupBlock key={item.id} item={item} />)}
+              {dayTwoOnly.map((item) => <LineupBlock key={item.id} item={item} />)}
             </div>
-          ))}
-        </div>
+            {dayOneOnly.length > 0 && dayTwoOnly.length > 0 && (
+              <p className='trn-board-note'>
+                The one-day courses run on different days, so you can take {dayOneOnly[0].course.title} on Monday and {dayTwoOnly[0].course.title} on Tuesday.
+              </p>
+            )}
+          </section>
 
-        <div className='venue-section trainers-section'>
-          <h3>Trainers</h3>
-          {trainers.map(({ instructor, courses: taught }) => (
-            <div className='trainer-card' key={instructor.id} id={`trainer-${instructor.id}`}>
-              <div className='trainer-photo'>
-                {instructor.image_name
-                  ? <img src={img(instructor.image_name)} alt={instructor.name} loading='lazy' />
-                  : <div className='trainer-initials' aria-hidden>{initials(instructor.name)}</div>}
-              </div>
-              <div className='trainer-info'>
-                <h4 className='trainer-name'>{instructor.name}</h4>
-                {instructor.workplace && <div className='trainer-workplace'>{instructor.workplace}</div>}
-                <div className='trainer-links'>
-                  {instructor.twitter_handle && (
-                    <a href={`https://x.com/${instructor.twitter_handle.replace(/^@/, '')}`} target='_blank' rel='noopener noreferrer'>{instructor.twitter_handle}</a>
-                  )}
-                  {instructor.linkedin_handle && (
-                    <a href={`https://www.linkedin.com/in/${instructor.linkedin_handle}`} target='_blank' rel='noopener noreferrer'>LinkedIn</a>
-                  )}
-                  {instructor.website && (
-                    <a href={instructor.website} target='_blank' rel='noopener noreferrer'>{instructor.website.replace(/^https?:\/\//, '')}</a>
-                  )}
-                </div>
-                {instructor.bio && <div className='training-text trainer-bio' dangerouslySetInnerHTML={createMarkup(instructor.bio)} />}
-                <div className='trainer-courses'>
-                  <span className='training-heading'>Teaching: </span>
-                  {taught.map((item, idx) => (
-                    <Fragment key={item.id}>
-                      {idx > 0 && ', '}
-                      <a className='text-highlight' href={`/${baseUrl}#${item.id}`}>{item.course.title}</a>
-                    </Fragment>
+          <section className='trn-courses' aria-label='Course details'>
+            <h2 className='trn-section-title'>Course details</h2>
+            {courses.map((item) => (
+              <article className={`trn-course ${isTwoDay(item) ? 'trn-course-two' : 'trn-course-one'}`} key={item.id} id={item.id}>
+                <header className='trn-course-head'>
+                  <div>
+                    <div className='trn-course-when'>{isTwoDay(item) ? '2-day course' : '1-day course'} · {longDates(item)} · {item.course.time.replace(', with one hour lunch break', '')}</div>
+                    <h3 className='trn-course-title'>{item.course.title}</h3>
+                  </div>
+                  <div className='trn-course-price'>{item.price}</div>
+                </header>
+
+                <p className='trn-course-hook'>{item.hook}</p>
+
+                <div className='trn-course-trainers'>
+                  {item.instructors.map((instructor) => (
+                    <a key={instructor.id} className='trn-course-trainer' href={`/${baseUrl}#trainer-${instructor.id}`}>
+                      <Avatar instructor={instructor} size='sm' />
+                      <span>
+                        <span className='trn-course-trainer-name'>{instructor.name}</span>
+                        {instructor.workplace && <span className='trn-course-trainer-org'>{instructor.workplace}</span>}
+                      </span>
+                    </a>
                   ))}
                 </div>
-              </div>
+
+                <div className='trn-course-body'>
+                  <div className='trn-course-desc'>
+                    <div className='trn-text' dangerouslySetInnerHTML={createMarkup(item.course.description.short_form)} />
+                    {item.course.description.long_form && (
+                      <div className='trn-text' dangerouslySetInnerHTML={createMarkup(item.course.description.long_form)} />
+                    )}
+                  </div>
+                  <dl className='trn-course-facts'>
+                    {item.course.whoshouldattend && <>
+                      <dt>Who it's for</dt>
+                      <dd className='trn-text' dangerouslySetInnerHTML={createMarkup(item.course.whoshouldattend)} />
+                    </>}
+                    {item.course.prerequisites && <>
+                      <dt>Prerequisites</dt>
+                      <dd className='trn-text' dangerouslySetInnerHTML={createMarkup(item.course.prerequisites)} />
+                    </>}
+                    {item.course.equipment && <>
+                      <dt>What to bring</dt>
+                      <dd className='trn-text' dangerouslySetInnerHTML={createMarkup(item.course.equipment)} />
+                    </>}
+                  </dl>
+                </div>
+
+                <footer className='trn-course-foot'>
+                  <RegisterButton small />
+                </footer>
+              </article>
+            ))}
+          </section>
+
+          <section className='trn-trainers' aria-labelledby='trn-trainers-heading'>
+            <h2 id='trn-trainers-heading' className='trn-section-title'>The trainers</h2>
+            <div className='trn-trainer-grid'>
+              {trainers.map(({ instructor, courses: taught }) => (
+                <div className='trn-trainer' key={instructor.id} id={`trainer-${instructor.id}`}>
+                  <div className='trn-trainer-head'>
+                    <Avatar instructor={instructor} size='lg' />
+                    <div>
+                      <h3 className='trn-trainer-name'>{instructor.name}</h3>
+                      {instructor.workplace && <div className='trn-trainer-org'>{instructor.workplace}</div>}
+                      <div className='trn-trainer-links'>
+                        {instructor.twitter_handle && (
+                          <a href={`https://x.com/${instructor.twitter_handle.replace(/^@/, '')}`} target='_blank' rel='noopener noreferrer'>{instructor.twitter_handle}</a>
+                        )}
+                        {instructor.linkedin_handle && (
+                          <a href={`https://www.linkedin.com/in/${instructor.linkedin_handle}`} target='_blank' rel='noopener noreferrer'>LinkedIn</a>
+                        )}
+                        {instructor.website && (
+                          <a href={instructor.website} target='_blank' rel='noopener noreferrer'>{instructor.website.replace(/^https?:\/\//, '')}</a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div className='trn-trainer-teaching'>
+                    Teaching{' '}
+                    {taught.map((item, idx) => (
+                      <Fragment key={item.id}>
+                        {idx > 0 && ' and '}
+                        <a href={`/${baseUrl}#${item.id}`}>{item.course.title}</a>
+                      </Fragment>
+                    ))}
+                  </div>
+                  {instructor.bio && <div className='trn-text trn-trainer-bio' dangerouslySetInnerHTML={createMarkup(instructor.bio)} />}
+                </div>
+              ))}
             </div>
-          ))}
+          </section>
+
+          <div className='trn-closer'>
+            <p>Seats in each class are limited. Grab your spot early.</p>
+            <RegisterButton />
+          </div>
         </div>
 
-          {/* Hidden until 2027 workshops are announced
+        {/* Hidden until 2027 workshops are announced
           <div className='venue-section' style={{ marginTop: '60px' }}>
             <h3>Workshops</h3>
             <div>
