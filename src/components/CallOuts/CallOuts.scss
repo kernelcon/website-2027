@@ -11,14 +11,22 @@
     padding: 15px 0px 30px;
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
     align-items: flex-start;
     &>* {
-      flex: 1 250px 300px;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    @media (max-width: 760px) {
+      flex-direction: column;
+      &>* {
+        flex: none;
+        width: 100%;
+      }
     }
     .callout-name-logo {
       display: flex;
       flex-direction: column;
+      flex: 0 0 240px;
       max-width: 240px;
       justify-content: flex-start;
       margin-right: 40px;
@@ -137,5 +145,190 @@ body.dark-mode {
     .rfv-invert {
       filter: invert(1) grayscale(1) brightness(1000);
     }
+  }
+}
+.callout-area {
+  .callout-description {
+    .callout-highlight {
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 14px;
+      border-left: 4px solid #39ff14;
+      background: rgba(57, 255, 20, 0.08);
+      border-radius: 0 4px 4px 0;
+    }
+    .callout-tagline {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #39ff14;
+    }
+  }
+}
+
+// Overdrive CTF (2027) — colors from the Overdrive logo pack
+.callout-area.callout-theme-overdrive {
+  $od-green: #3ff824;
+  $od-purple: #7b34f9;
+  $od-pink: #ff0d6f;
+  $od-yellow: #fce40d;
+  .callout-title {
+    background: linear-gradient(90deg, $od-purple 0%, $od-pink 55%, $od-yellow 100%);
+    color: #fff;
+    font-style: italic;
+    letter-spacing: 0.06em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+  .callout-section {
+    border-bottom: 1px solid rgba($od-purple, 0.35);
+  }
+  .callout-description {
+    b { color: $od-green; }
+    .callout-tagline { color: $od-pink; }
+  }
+}
+
+// Black-on-transparent artwork shown on the site's dark background in either theme
+.callout-logo .badge-white {
+  filter: invert(1) grayscale(1) brightness(1000);
+}
+
+// Logos that should fill the whole left column
+.callout-area .callout-section .callout-name-logo .callout-logo .callout-img.callout-img-large {
+  width: 240px;
+  max-width: 100%;
+  max-height: none;
+}
+.callout-area .callout-section .callout-name-logo .callout-logo .callout-img.callout-img-tall {
+  height: 230px;
+  width: auto;
+  max-width: 100%;
+  max-height: none;
+}
+
+.video-teaser {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 6px 0 10px;
+  padding: 10px 22px 10px 10px;
+  max-width: 460px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(57, 255, 20, 0.35);
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  &:hover,
+  &:focus-visible {
+    border-color: #39ff14;
+    box-shadow: 0 0 18px rgba(57, 255, 20, 0.25);
+    transform: translateY(-1px);
+    .video-teaser-play { transform: translate(-50%, -50%) scale(1.1); }
+  }
+  .video-teaser-thumb {
+    position: relative;
+    flex: 0 0 84px;
+    aspect-ratio: 9 / 16;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+  .video-teaser-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    box-sizing: border-box;
+    width: 34px;
+    min-width: 34px;
+    max-width: 34px;
+    height: 34px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    border: 2px solid #39ff14;
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s;
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      border-style: solid;
+      border-width: 7px 0 7px 11px;
+      border-color: transparent transparent transparent #39ff14;
+    }
+  }
+  .video-teaser-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .video-teaser-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #39ff14;
+  }
+  .video-teaser-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .video-teaser-blurb {
+    font-size: 13px;
+    opacity: 0.65;
+  }
+}
+
+.video-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(5, 5, 10, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  .video-lightbox-frame {
+    position: relative;
+    height: min(86vh, 760px);
+    aspect-ratio: 9 / 16;
+    max-width: 100%;
+    border-radius: 12px;
+    overflow: visible;
+    box-shadow: 0 0 40px rgba(57, 255, 20, 0.25);
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 12px;
+    }
+  }
+  .video-lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #39ff14;
+    background: #0a0a0f;
+    color: #39ff14;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
   }
 }

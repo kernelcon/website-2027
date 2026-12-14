@@ -1,5 +1,6 @@
 import { Component } from 'react';
 import { imgIn } from '../../static/images';
+import VideoTeaser from './VideoTeaser';
 import './CallOuts.scss';
 
 interface CallOutDetail {
@@ -25,6 +26,13 @@ interface CallOutMusic {
   img?: string;
 }
 
+interface CallOutVideo {
+  youtube_id: string;
+  title?: string;
+  label?: string;
+  blurb?: string;
+}
+
 interface CallOutLogo {
   image_name?: string;
   image_class?: string;
@@ -36,12 +44,15 @@ interface CallOutLogo {
 interface CallOutItem {
   id?: string | number;
   order?: number;
+  hidden?: boolean;
+  theme?: string;
   title: string;
   author?: string;
   logo: CallOutLogo;
   details?: CallOutDetail[];
   socials?: CallOutSocials;
   music?: CallOutMusic;
+  video?: CallOutVideo;
   description?: string;
   final_details?: string;
 }
@@ -141,7 +152,7 @@ class CallOuts extends Component<CallOutsProps> {
 
   render() {
     // const callOutsOrdered = this.props.config.sort((a,b) => a.title.localeCompare(b.title));
-    const callOutsOrdered = this.props.config.sort((a, b) => (a.order || b.order) ? ((a.order ?? 0) - (b.order ?? 0)) : a.title.localeCompare(b.title));
+    const callOutsOrdered = this.props.config.filter((c) => !c.hidden).sort((a, b) => (a.order || b.order) ? ((a.order ?? 0) - (b.order ?? 0)) : a.title.localeCompare(b.title));
     const callOuts = callOutsOrdered.map((ele) => {
       const image = this.getImage(ele.logo.image_name);
       let darkModeImage: string | null = null;
@@ -172,7 +183,7 @@ class CallOuts extends Component<CallOutsProps> {
       );
 
       return (
-        <div className='callout-area'
+        <div className={`callout-area${ele.theme ? ` callout-theme-${ele.theme}` : ''}`}
           key={ele.id}>
           <div className='callout-title'>{ele.title}</div>
           <div className='callout-section'>
@@ -220,6 +231,14 @@ class CallOuts extends Component<CallOutsProps> {
                 </iframe>
               }
               <span dangerouslySetInnerHTML={this.createMarkup(ele.description)}></span>
+              {ele.video &&
+                <VideoTeaser
+                  youtubeId={ele.video.youtube_id}
+                  title={ele.video.title ?? ele.title}
+                  label={ele.video.label}
+                  blurb={ele.video.blurb}
+                />
+              }
               {detailBox}
               {ele.final_details && <span className='final_details' dangerouslySetInnerHTML={this.createMarkup(ele.final_details)}></span>}
             </div>

@@ -1,29 +1,38 @@
-[  {
+[
+  {
     "title": "Badge Village",
     "author": "Kernelcon",
     "id": "badge",
     "hidden": false,
     "logo": {
-      "dark_mode_support": true,
+      "dark_mode_support": false,
       "image_name": "badge_village_trans.png",
-      "image_class": "light-mode-logo",
-      "dark_mode_image_name": "badge_village_trans.png",
-      "dark_mode_image_class": "dark-mode-logo badge-invert"
+      "image_class": "badge-white callout-img-tall",
+      "dark_mode_image_name": "",
+      "dark_mode_image_class": ""
     },
-    "dates": [{
-      "day": "Thursday, April 3rd"
-    },
-    {
-      "day": "Friday, April 4th"
+    "dates": [
+      {
+        "day": "Thursday, March 4th"
+      },
+      {
+        "day": "Friday, March 5th"
+      }
+    ],
+    "description": "<p>Ready to find your rhythm? Head to the <b>Badge Village</b> to discover what this year’s badge can do and learn how to get the most out of it.</p><p class='callout-highlight'>Your badge keeps score, and it doesn’t keep it to itself: find out where to make your mark, and how to settle the score with the badge next to you.</p><p>Grab a kit, pick up a soldering iron, and <b>level up your hardware skills</b> with an add-on build for your badge. Whether you’re a seasoned maker or new to electronics, stop by the Village to learn, build, and come find yours!</p>",
+    "order": 1,
+    "video": {
+      "youtube_id": "_be0p2WDQlk",
+      "title": "The 2027 badge, first look",
+      "label": "Watch the teaser",
+      "blurb": "A sneak peek at what your badge can do"
     }
-  ],
-    "description": "Ready to get hands-on and go 'Off Grid'? Skip the screen and head to the <b>Badge Village</b> to master your powerful conference device! Discover what your badge can do and how to use it. Learn how to embark on the <b>interactive narrative quest</b>, which will guide you to unique challenges throughout the conference. Grab your parts, pick up a soldering iron, and <b>level up your hardware skills</b> by building an additional enhancement for your badge. Whether you're a seasoned maker or new to electronics, stop by the Village to learn, build, and prep for your adventure!"
   },
   {
     "title": "HAM Radio Village",
     "author": "https://hamvillage.org/",
     "id": "hamradiovillage",
-    "hidden": false,
+    "hidden": true,
     "logo": {
       "dark_mode_support": false,
       "image_name": "ham_village.png",
@@ -31,20 +40,21 @@
       "dark_mode_image_name": "",
       "dark_mode_image_class": ""
     },
-    "dates": [{
-      "day": "Thursday, April 3rd"
-    },
-    {
-      "day": "Friday, April 4th"
-    }
-  ],
+    "dates": [
+      {
+        "day": "Thursday, April 3rd"
+      },
+      {
+        "day": "Friday, April 4th"
+      }
+    ],
     "description": "Ham Radio has been considered to be the original form of hacking, launching before computers, integrated circuits, and even the transistor! Hams of all generations have a hacker mindset, solving problems their own way, regardless of what the manual has to say. Licensed hams are the only individuals legally authorized to build and modify their own transmitters!  Continuing this pioneer spirit, the Ham Radio Village is here to support advancement of the hobby with a cybersecurity slant.<p>Everything we do today involves wireless communications of some sort, and a basic knowledge of how radio works is crucial. In the Ham Radio Village, you can learn hand-on with topics such as how to legally use a radio to send commands to a satellite, communicating around the globe when no other methods exist, and how to send and receive real-time location data without relying on any cellular networks. You can put your skills to the test by trying to find the hidden transmitters in the Ham Radio Fox Hunt contest, as well as transmitting memes over the airwaves to other attendees.</p><p>We provide license testing services for those looking to become licensed or upgrade their license class, as well as guidance on how to hack on the medium to achieve the best results and have the most fun!</p>"
   },
   {
     "title": "Hardware Hacking Village",
     "author": "Hackspace.io",
     "id": "hhv",
-    "hidden": false,
+    "hidden": true,
     "logo": {
       "dark_mode_support": false,
       "image_name": "hhv.png",
@@ -93,7 +103,7 @@
     "title": "Lockpicking Village",
     "author": "https://toool.us/",
     "id": "tooolvillage",
-    "hidden": false,
+    "hidden": true,
     "logo": {
       "dark_mode_support": false,
       "image_name": "toool.png",
@@ -101,13 +111,14 @@
       "dark_mode_image_name": "",
       "dark_mode_image_class": ""
     },
-    "dates": [{
-      "day": "Thursday, April 3rd"
-    },
-    {
-      "day": "Friday, April 4th"
-    }
-  ],
+    "dates": [
+      {
+        "day": "Thursday, April 3rd"
+      },
+      {
+        "day": "Friday, April 4th"
+      }
+    ],
     "description": "Tired of staring at a monitor trying to hack your way through a computer...come try your hand [literally] at hacking hardware! The Open Organisation Of Lockpickers [TOOOL] is set up and ready to give you a new kind of challenge. Gaining access has a different meaning here. TOOOL uses their knowledge to guide you through different types of locks, their vulnerabilities, and how to exploit them. Scrape pin tumblers instead of data!"
   },
   {
@@ -117,22 +128,24 @@
     "hidden": false,
     "logo": {
       "image_name": "rfv.png",
-      "image_class": "rfv-invert"
+      "image_class": "badge-white"
     },
-    "dates": [{
-      "day": "Thursday, April 3rd"
-    },
-    {
-      "day": "Friday, April 4th"
-    }
-  ],
-    "description": "Visit the Kernelcon Radio Hacking Village to learn more about software defined radio applications.  There will be various radio & wifi hardware if anyone wants to get hands on experience and/or see real-time examples of wireless hacking. Wifi adapters, expoitable routers, RTL-SDRs, signal decoding and cloning."
+    "dates": [
+      {
+        "day": "Thursday, March 4th"
+      },
+      {
+        "day": "Friday, March 5th"
+      }
+    ],
+    "description": "Visit the Kernelcon Radio Hacking Village to learn more about software defined radio applications.  There will be various radio & wifi hardware if anyone wants to get hands on experience and/or see real-time examples of wireless hacking. Wifi adapters, exploitable routers, RTL-SDRs, signal decoding and cloning.",
+    "order": 2
   },
   {
     "title": "Mental Health and Wellness Village",
     "author": "Mental Health Hackers",
     "id": "mhhvillage",
-    "hidden": false,
+    "hidden": true,
     "logo": {
       "dark_mode_support": true,
       "image_name": "MHH.png",
@@ -140,20 +153,21 @@
       "dark_mode_image_name": "MHH-white.png",
       "dark_mode_image_class": "dark-mode-logo"
     },
-    "dates": [{
-      "day": "Thursday, April 3rd"
-    },
-    {
-      "day": "Friday, April 4th"
-    }
-  ],
+    "dates": [
+      {
+        "day": "Thursday, April 3rd"
+      },
+      {
+        "day": "Friday, April 4th"
+      }
+    ],
     "description": "The Mental Health and Wellness Village offers a common place to allow like-minded individuals to share and grow as a community, to better our mental health and the health of those around us. Check out the village for fidget tables, crafts, adult coloring books, and more! Visit https://www.mentalhealthhackers.org/ for more information."
   },
   {
     "title": "Hack/Craft Village",
     "author": "ArtHax",
     "id": "hackcraftvillage",
-    "hidden": false,
+    "hidden": true,
     "logo": {
       "dark_mode_support": false,
       "image_name": "hackcraft.png",
