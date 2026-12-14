@@ -31,6 +31,7 @@ interface CallOutVideo {
   title?: string;
   label?: string;
   blurb?: string;
+  placement?: 'teaser' | 'logo';
 }
 
 interface CallOutLogo {
@@ -188,6 +189,18 @@ class CallOuts extends Component<CallOutsProps> {
           <div className='callout-title'>{ele.title}</div>
           <div className='callout-section'>
             <div className='callout-name-logo'>
+              {ele.video?.placement === 'logo' &&
+                <VideoTeaser
+                  compact
+                  youtubeId={ele.video.youtube_id}
+                  title={ele.video.title ?? ele.title}
+                  label={ele.video.label}
+                />
+              }
+              <div className='callout-logo'>
+                {image && <img className={`callout-img ${ele.logo.image_class}`} src={image} alt={ele.title} />}
+                {darkModeImage && <img className={`callout-img ${ele.logo.dark_mode_image_class}`} src={darkModeImage} alt={ele.title} />}
+              </div>
               {ele.author && (
                 <div className='callout-author'>
                   From {ele.author.startsWith('http://') || ele.author.startsWith('https://') ? (
@@ -197,10 +210,6 @@ class CallOuts extends Component<CallOutsProps> {
                   )}
                 </div>
               )}
-              <div className='callout-logo'>
-                {image && <img className={`callout-img ${ele.logo.image_class}`} src={image} alt={ele.title} />}
-                {darkModeImage && <img className={`callout-img ${ele.logo.dark_mode_image_class}`} src={darkModeImage} alt={ele.title} />}
-              </div>
             </div>
             <div className='callout-description'>
               {hasSocials && ele.socials &&
@@ -231,7 +240,7 @@ class CallOuts extends Component<CallOutsProps> {
                 </iframe>
               }
               <span dangerouslySetInnerHTML={this.createMarkup(ele.description)}></span>
-              {ele.video &&
+              {ele.video && ele.video.placement !== 'logo' &&
                 <VideoTeaser
                   youtubeId={ele.video.youtube_id}
                   title={ele.video.title ?? ele.title}

@@ -1,7 +1,6 @@
 [
   {
     "title": "Overdrive CTF",
-    "author": "Kernelcon",
     "id": "ctf",
     "hidden": false,
     "logo": {
@@ -48,7 +47,6 @@
   },
   {
     "title": "Kernelcon Corn Cob Catcher",
-    "author": "Kernelcon",
     "id": "catch",
     "hidden": true,
     "logo": {

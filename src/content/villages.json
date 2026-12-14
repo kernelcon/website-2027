@@ -1,12 +1,11 @@
 [
   {
     "title": "Badge Village",
-    "author": "Kernelcon",
     "id": "badge",
     "hidden": false,
     "logo": {
       "dark_mode_support": false,
-      "image_name": "badge_village_trans.png",
+      "image_name": "",
       "image_class": "badge-white callout-img-tall",
       "dark_mode_image_name": "",
       "dark_mode_image_class": ""
@@ -25,7 +24,8 @@
       "youtube_id": "_be0p2WDQlk",
       "title": "The 2027 badge, first look",
       "label": "Watch the teaser",
-      "blurb": "A sneak peek at what your badge can do"
+      "blurb": "A sneak peek at what your badge can do",
+      "placement": "logo"
     }
   },
   {
@@ -123,7 +123,6 @@
   },
   {
     "title": "Radio Hacking Outpost",
-    "author": "Kernelcon",
     "id": "rfvillage",
     "hidden": false,
     "logo": {
