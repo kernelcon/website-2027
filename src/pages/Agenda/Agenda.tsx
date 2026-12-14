@@ -4,9 +4,9 @@ import MediaQuery from 'react-responsive';
 import TalksSchedule from './TalksSchedule/TalksSchedule';
 import Individuals from './Speakers/Individuals';
 import { KEYNOTES } from '../../content';
-// import CallOuts from '../../components/CallOuts/CallOuts';
-// import type { ComponentProps } from 'react';
-// import { villageConfig, competitionConfig } from '../../content';
+import CallOuts from '../../components/CallOuts/CallOuts';
+import type { ComponentProps } from 'react';
+import { villageConfig, competitionConfig } from '../../content';
 import './Agenda.scss';
 import './Speakers/Speakers.scss';
 import type { LegacyRouteProps } from '../../router-compat';
@@ -17,6 +17,7 @@ import type { LegacyRouteProps } from '../../router-compat';
 // import { entertainmentConfig, careersConfig } from '../../content';
 
 type AgendaProps = LegacyRouteProps;
+type CallOutsConfig = ComponentProps<typeof CallOuts>['config'];
 
 interface AgendaState {
   defaultTab: string;
@@ -103,25 +104,19 @@ export default class Agenda extends Component<AgendaProps, AgendaState> {
 
         <TabPanel tabId="villages">
           <div className="text-area">
-            {/* <CallOuts title="Villages" config={villageConfig as unknown as CallOutsConfig} /> */}
-            <div className="coming-soon-block">
-              <div className="coming-soon-title">Villages</div>
-              <p className="coming-soon-text">
-                Check back soon. Village details are being finalized and will be posted here as they're confirmed — we'll be adding them on a rolling basis throughout the lead-up to the con.
-              </p>
-            </div>
+            <CallOuts title="Villages" config={villageConfig as unknown as CallOutsConfig} />
+            <p className="coming-soon-text more-coming">
+              More villages are being finalized and will be posted here as they're confirmed.
+            </p>
           </div>
         </TabPanel>
 
         <TabPanel tabId="competitions">
           <div className="text-area">
-            {/* <CallOuts title="Competitions" config={competitionConfig as unknown as CallOutsConfig} /> */}
-            <div className="coming-soon-block">
-              <div className="coming-soon-title">Competitions</div>
-              <p className="coming-soon-text">
-                Check back soon. Competitions are being lined up and will appear here as they're locked in — expect this list to grow as we get closer to March.
-              </p>
-            </div>
+            <CallOuts title="Competitions" config={competitionConfig as unknown as CallOutsConfig} />
+            <p className="coming-soon-text more-coming">
+              More competitions are being lined up and will appear here as they're locked in.
+            </p>
           </div>
         </TabPanel>
 
