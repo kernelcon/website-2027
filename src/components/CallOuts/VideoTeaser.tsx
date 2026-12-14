@@ -5,9 +5,10 @@ interface VideoTeaserProps {
   title: string;
   label?: string;
   blurb?: string;
+  compact?: boolean;
 }
 
-export default function VideoTeaser({ youtubeId, title, label = 'Watch the teaser', blurb }: VideoTeaserProps) {
+export default function VideoTeaser({ youtubeId, title, label = 'Watch the teaser', blurb, compact = false }: VideoTeaserProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -24,15 +25,15 @@ export default function VideoTeaser({ youtubeId, title, label = 'Watch the tease
 
   return (
     <>
-      <button type='button' className='video-teaser' onClick={() => setOpen(true)} aria-label={`${label}: ${title}`}>
+      <button type='button' className={`video-teaser${compact ? ' video-teaser-compact' : ''}`} onClick={() => setOpen(true)} aria-label={`${label}: ${title}`}>
         <span className='video-teaser-thumb'>
           <img src={`https://i.ytimg.com/vi/${youtubeId}/oardefault.jpg`} alt='' loading='lazy' />
           <span className='video-teaser-play' aria-hidden='true' />
         </span>
         <span className='video-teaser-text'>
           <span className='video-teaser-label'>▶ {label}</span>
-          <span className='video-teaser-title'>{title}</span>
-          {blurb && <span className='video-teaser-blurb'>{blurb}</span>}
+          {!compact && <span className='video-teaser-title'>{title}</span>}
+          {!compact && blurb && <span className='video-teaser-blurb'>{blurb}</span>}
         </span>
       </button>
       {open &&
