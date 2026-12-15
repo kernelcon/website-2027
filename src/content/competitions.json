@@ -23,6 +23,29 @@
     "theme": "overdrive"
   },
   {
+    "title": "Drop the Pin CTF",
+    "author": "the Data Trails Village",
+    "id": "dropthepin",
+    "hidden": false,
+    "order": 2,
+    "logo": {
+      "dark_mode_support": false,
+      "image_name": "drop-the-pin.svg",
+      "image_class": "callout-img-large",
+      "dark_mode_image_name": "",
+      "dark_mode_image_class": ""
+    },
+    "dates": [
+      {
+        "day": "Thursday, March 4th"
+      },
+      {
+        "day": "Friday, March 5th"
+      }
+    ],
+    "description": "<p class='callout-tagline'>Read the scene. Follow the clues. Drop the pin.</p><p>Every place leaves clues. In <b>Drop the Pin</b>, a GeoGuessr challenge from the Data Trails Village, you'll work out where in the world you are from what you can see: the <b>architecture</b>, the <b>road markings</b>, the <b>signage</b>, and the <b>landscape</b>. Back up your hunch with open-source research, then commit and drop your pin.</p><p>Battle through the qualifying rounds to earn a spot in the <b>live championship</b>, where competitors face off until one ultimate champion is crowned.</p>"
+  },
+  {
     "title": "Kernelcon Escape Room: The Final Drop",
     "author": "Falkor Security",
     "id": "esc",
@@ -43,7 +66,7 @@
       }
     ],
     "description": "<p>MC Algy is setting up for the biggest event of the year — <b>The Final Drop</b>. He's got the acts lined up, the playlist set, and the speakers in place. There's just one problem... he can't get into the system!</p><p>You've been recruited to help crack the codes, restore the rhythms, and get the beats jumpin'. But the clock is ticking. You have only <b>30 minutes</b> until the doors open and the crowd comes pouring in.</p><p>Gather your crew of <b>up to six people</b>, put your problem-solving skills to the test, and get this party started!</p><p class='callout-tagline'>The clock is ticking. The crowd is waiting. Break the Code. Not the Rhythm.</p>",
-    "order": 2
+    "order": 3
   },
   {
     "title": "Kernelcon Corn Cob Catcher",

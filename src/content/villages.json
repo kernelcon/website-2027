@@ -29,6 +29,28 @@
     }
   },
   {
+    "title": "Data Trails Village",
+    "id": "datatrails",
+    "hidden": false,
+    "order": 2,
+    "logo": {
+      "dark_mode_support": false,
+      "image_name": "data-trails.svg",
+      "image_class": "callout-img-large",
+      "dark_mode_image_name": "",
+      "dark_mode_image_class": ""
+    },
+    "dates": [
+      {
+        "day": "Thursday, March 4th"
+      },
+      {
+        "day": "Friday, March 5th"
+      }
+    ],
+    "description": "<p>Every username, post, photo, location, and forgotten account can leave a trail. The <b>Data Trails Village</b> is a hands-on space for learning how to find those trails, follow them, verify what they reveal, and build an investigative mindset with <b>open source intelligence (OSINT)</b>.</p><p>Grab a <b>Quick Trails</b> challenge between talks, work a case at one of our investigation tables, or bring your laptop to a hands-on workshop to build your own OSINT toolkit, discover what your own digital trail reveals, and learn how to keep your investigative skills current as tools and platforms change.</p><p>Then <b>Drop the Pin</b> in our GeoGuessr challenge, where attendees compete through qualifying rounds and advance to a live championship, battling it out until one ultimate champion is crowned.</p><p>Data Trails is designed to be <b>browser-first and beginner-friendly</b>. No specialized operating system, virtual machine, or previous OSINT experience is required: just a laptop, a modern web browser, curiosity, and a willingness to follow the clues.</p><p>Algorithms increasingly decide what information we see. Investigators learn to look beyond what they're given: search deliberately, question their results, verify their sources, and follow the data wherever it leads.</p>"
+  },
+  {
     "title": "HAM Radio Village",
     "author": "https://hamvillage.org/",
     "id": "hamradiovillage",
@@ -138,7 +160,7 @@
       }
     ],
     "description": "Visit the Kernelcon Radio Hacking Village to learn more about software defined radio applications.  There will be various radio & wifi hardware if anyone wants to get hands on experience and/or see real-time examples of wireless hacking. Wifi adapters, exploitable routers, RTL-SDRs, signal decoding and cloning.",
-    "order": 2
+    "order": 3
   },
   {
     "title": "Mental Health and Wellness Village",
