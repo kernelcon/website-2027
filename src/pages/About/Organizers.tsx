@@ -11,6 +11,7 @@ interface OcPerson {
   title2?: string;
   image?: string;
   twitter?: string;
+  github?: string;
   mastodon?: string;
   mastodon_url?: string;
   oc?: boolean;
@@ -52,6 +53,7 @@ class Organizers extends Component {
                 {el.title && <div className='oc-title'>{el.title}</div>}
                 {el.title2 && <div className='oc-title'>{el.title2}</div>}
                 {el.twitter && <a className='oc-twitter' target='_blank' rel='noopener noreferrer' href={`https://twitter.com/${el.twitter}`}>{`@${el.twitter}`}</a>}
+                {el.github && <a className='oc-twitter' target='_blank' rel='noopener noreferrer' href={`https://github.com/${el.github}`}>{`@${el.github}`}</a>}
                 {el.mastodon && <a className='oc-twitter' target='_blank' rel='noopener noreferrer' href={`${el.mastodon_url}`}>{`@${el.mastodon}`}</a>}
               </div>
             </div>
