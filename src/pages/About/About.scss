@@ -158,6 +158,15 @@ i.arrow {
   align-self: center;
 }
 
+// rc-collapse draws its arrow in #666, which disappears on the dark page
+.rc-collapse > .rc-collapse-item > .rc-collapse-header .arrow {
+  border-left-color: rgba(255, 255, 255, 0.6);
+}
+.rc-collapse > .rc-collapse-item-active > .rc-collapse-header .arrow {
+  border-left-color: transparent;
+  border-top-color: rgba(255, 255, 255, 0.6);
+}
+
 .tab-title {
   font-family: 'Jura', 'Montserrat', sans-serif;
   font-size: 24px;
