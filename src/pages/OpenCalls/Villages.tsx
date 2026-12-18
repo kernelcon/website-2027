@@ -22,7 +22,7 @@ export default class Villages extends Component {
         </p>
         <div className='tab-bullets'>
           <ul>
-            <li>Villages are expected to be open both Friday and Saturday, during conference hours.</li>
+            <li>Villages are expected to be open both Thursday and Friday, during conference hours.</li>
             <li>Information provided about the village will be used for art, marketing, announcements, and the program.</li>
             <li><strong>Space is physically limited</strong> — slots are first-come, first-allocated. The deadline is January 7, 2027, but don't wait on it.</li>
             <li>If your village plans to sell any items, you are solely responsible for complying with all applicable sales tax laws and regulations. Kernelcon is not responsible for any sales, transactions, or tax obligations conducted by your village.</li>
@@ -61,8 +61,8 @@ export default class Villages extends Component {
         <p className='tab-heading'>What Kernelcon Will Provide</p>
         <p className='tab-paragraph'>
           <ol className='tab-ordered-list'>
-            <li>Village space on the conference floor for both Friday and Saturday during conference hours.</li>
-            <li>Setup time on Thursday prior to the event to get your village ready before doors open.</li>
+            <li>Village space on the conference floor for both Thursday and Friday during conference hours.</li>
+            <li>We’ll confirm setup timing with village organizers.</li>
             <li>Standard tables and power at your space.</li>
             <li>Village advertisement and promotion via website, social media, and other means.</li>
             <li>Complimentary admission to Kernelcon for village organizers.</li>
