@@ -58,7 +58,7 @@ const KEY_DATES = [
   { num: "01", date: "SEP 2026",  start: "2026-09-01", title: "Registration Opens",       sub: "Conference and training passes on sale" },
   { num: "02", date: "SEP 2026",  start: "2026-09-01", title: "Open Calls Open",          sub: "Call for papers, training, and villages" },
   { num: "03", date: "NOV 2026",  start: "2026-11-14", title: "Call for Training Closes", sub: "Last day to submit training proposals" },
-  { num: "04", date: "JAN 2027",  start: "2027-01-01", title: "Call for Papers Closes",   sub: "Last day to submit talks" },
+  { num: "04", date: "JAN 2027",  start: "2027-01-08", title: "Call for Papers Closes",   sub: "Last day to submit talks" },
   { num: "05", date: "JAN 2027",  start: "2027-01-27", title: "Keynotes Announced",       sub: "Keynote speakers revealed" },
   { num: "06", date: "MAR 2–3",  start: "2027-03-02", title: "Training",                 sub: "Pre-conference training at the Hilton Omaha" },
   { num: "07", date: "MAR 4–5",  start: "2027-03-04", title: "Kernelcon 2027",           sub: "Main conference at the Hilton Omaha" },
