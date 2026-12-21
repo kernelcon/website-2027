@@ -24,15 +24,15 @@
     "hidden": "false"
   },
   {
-    "title": "Call for Papers Final Close",
-    "description": "Last chance to submit. No extensions.",
-    "date": "JAN 1, 2027",
-    "hidden": "false"
-  },
-  {
     "title": "Student Scholarship Applications Close",
     "description": "Apply for a scholarship to attend.",
     "date": "JAN 7, 2027",
+    "hidden": "false"
+  },
+  {
+    "title": "Call for Papers Final Close",
+    "description": "Last chance to submit. No extensions.",
+    "date": "JAN 8, 2027",
     "hidden": "false"
   },
   {
