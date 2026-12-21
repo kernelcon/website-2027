@@ -29,7 +29,8 @@ class Dates extends Component {
       const dateObj = new Date(parseInt(yearMatch[1]), month - 1, parseInt(dateMatch[2]));
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      return dateObj <= today;
+      // A deadline stays active through its own day and turns Past the day after
+      return dateObj < today;
     };
 
     const isConferenceDay = (title: string) =>
